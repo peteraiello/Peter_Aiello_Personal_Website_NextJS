@@ -59,21 +59,17 @@ export const SectionWrapper = ({
             }           
             {theme === "overview" ?    
                     <div className="flex relative items-center gap-x-[80px] md:gap-x-[100px] mt-[80px] md:mt-[118px]">
-                        {/* <div className="w-1/2 scale-150 md:scale-100 md:w-[60%] relative block z-[1]"> */}
                         <div className="w-1/2 overflow-x-clip">
-                            <div className="scale-[250%]"><TrackStraight /></div>
+                            <div className="scale-[250%] md:scale-[100%]"><TrackStraight /></div>
                         </div>
-                        {/* </div> */}
-                        {/* <div className="flex items-center w-1/2 md:w-[40%] relative"> */}
                         <div className="w-1/2">
                             <div className="flex items-center relative">
-                            <Image quality={100} className="absolute z-[-1] scale-[220%]" width={640} height={424} src={!darkThemeActive ? InitialsGradient?.src : InitialsGradientDarkBg?.src} alt={"Initials gradient"} />                                
+                            <Image quality={100} className="absolute left-[-25%] z-[-1] scale-[220%] md:scale-[100%]" width={640} height={424} src={!darkThemeActive ? InitialsGradient?.src : InitialsGradientDarkBg?.src} alt={"Initials gradient"} />                                
                                 <div className="relative w-[50%] scale-[175%] md:scale-100">
                                     <Initials />
                                 </div>
                             </div>
                         </div>
-                        {/* </div> */}
                     </div>
             : theme === "portfolio" ?
                     <div className="relative flex items-center gap-[10%] md:gap-x-[100px] my-[118px] z-[-10] overflow-visible">

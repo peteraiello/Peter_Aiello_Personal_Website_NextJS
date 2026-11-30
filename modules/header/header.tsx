@@ -28,7 +28,7 @@ export const Header = ({items}:HeaderProps) => {
 
     const [menuOpen, setMenuOpen] = useState(false);
 
-    const headerRef = useRef();
+    const headerRef = useRef<HTMLElement | null>(null);
 
     const [headerScrolled, setHeaderScrolled] = useState(false);
 
@@ -74,7 +74,7 @@ export const Header = ({items}:HeaderProps) => {
                                             {items?.map((item, index) => {
                                                 return (
                                                     <li key={index}>
-                                                        <Link className="after:transition-all dark:after:border-brandBlue after:border-brandRed after:border-b after:block after:w-0 hover:after:w-full font-transducer font-normal transition-all duration-150 dark:hover:text-brandBlue hover:text-brandRed" href={item?.href}>{item?.label}</Link>
+                                                        <Link className="after:transition-all dark:after:border-brandBlue after:border-brandRed after:border-b after:block after:w-0 hover:after:w-full font-transducer font-normal transition-all duration-150 dark:hover:text-brandBlue hover:text-brandRed" href={item?.href ? item?.href : ''}>{item?.label}</Link>
                                                     </li>
                                                 )
                                             })}
@@ -106,7 +106,7 @@ export const Header = ({items}:HeaderProps) => {
                                         {items?.map((item, index) => {
                                             return (
                                                 <li key={index}>
-                                                    <Link className="text-white font-transducer-extended" href={item?.href}>{item?.label}</Link>
+                                                    <Link className="text-white font-transducer-extended" href={item?.href ? item?.href : ''}>{item?.label}</Link>
                                                 </li>
                                             )
                                         })}
