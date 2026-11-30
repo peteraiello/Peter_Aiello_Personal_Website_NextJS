@@ -86,7 +86,7 @@ export const Overview = ({
             <div className="grid gap-sm grid-cols-12">
                 <div className="col-span-12 md:col-span-8 xl:col-span-7">
                     <div className="flex flex-col gap-[40px] md:gap-[60px] lg:gap-[80px]">
-                        {profileImage?.src && 
+                        {/* {profileImage?.src && 
                             <div className="flex items-center justify-center md:hidden">     
                                 <div className="w-[60%] relative mt-5">
                                     <Image className="z-[-1] absolute w-full h-full scale-150" quality={100} width={640} height={966} src={ !darkThemeActive ? profilePicGradient.src : profilePicGradientDrk.src } alt={"Profile pic gradient"} />
@@ -94,7 +94,14 @@ export const Overview = ({
                                     <ProfileImage mobileOnly={true} image={{src: profileImage?.src, alt: "peter aiello profile pic mobile"}} />                   
                                 </div>
                             </div>
-                        }
+                        } */}
+
+                        <div className="relative">                                                                        
+                            <Image className="profile-pic-blur-desktop z-[-1] absolute w-full h-full scale-150" quality={100} width={640} height={966} src={ !darkThemeActive ? profilePicGradient.src : profilePicGradientDrk.src } alt={"Profile pic gradient"} />
+                            {profileImage?.src &&
+                                <ProfileImage mobileOnly={false} image={{src: profileImage?.src, alt: "peter aiello profile pic desktop"}}  />                   
+                            }
+                        </div>
                         {name &&
                             <div className="flex items-center gap-[10px]">
                                 <span className="w-[24px] md:min-w-[55px] md:w-[55px]">
