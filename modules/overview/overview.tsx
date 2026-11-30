@@ -88,7 +88,7 @@ export const Overview = ({
                     <div className="flex flex-col gap-[40px] md:gap-[60px] lg:gap-[80px]">
                         {profileImage?.src && 
                             <div className="flex items-center justify-center md:hidden">     
-                                <div className="w-[60%] relative mt-5">
+                                <div className="relative w-[60%] mt-5">
                                     <Image className="z-[-1] absolute w-full h-full scale-150" quality={100} width={640} height={966} src={ !darkThemeActive ? profilePicGradient.src : profilePicGradientDrk.src } alt={"Profile pic gradient"} />
                                     <ProfileImage mobileOnly={true} image={{src: profileImage?.src, alt: "peter aiello profile pic mobile"}} />                   
                                 </div>

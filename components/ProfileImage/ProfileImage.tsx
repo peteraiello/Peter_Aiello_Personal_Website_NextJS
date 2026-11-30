@@ -1,6 +1,7 @@
 import React, {useContext} from "react"
 import { ThemeContext } from "../../context/ThemeContext/ThemeContext";
 import { CustomImage, customImageProps } from "../image/image";
+import cx from "classnames";
 
 interface ProfileImageProps {
     mobileOnly?: boolean,
@@ -16,7 +17,7 @@ export const ProfileImage = ({
 
     return (
 
-        <div className={`${mobileOnly ? "flex items-center md:hidden" : "flex items-center justify-center relative"}`}>
+        <div className={cx('relative', `${mobileOnly ? "flex items-center md:hidden" : "hidden md:flex items-center justify-center"}`)}>
 
             {image?.src &&
                 <div className="absolute w-full h-[122%] scale-[60%]">
