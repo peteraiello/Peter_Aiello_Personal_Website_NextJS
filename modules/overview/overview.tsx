@@ -88,9 +88,9 @@ export const Overview = ({
                     <div className="flex flex-col gap-[40px] md:gap-[60px] lg:gap-[80px]">
                         {profileImage?.src && 
                             <div className="flex items-center justify-center md:hidden">     
-                                <div className="w-[60%] relative">
+                                <div className="w-[60%] relative mt-5">
                                     <Image className="z-[-1] absolute w-full h-full scale-150" quality={100} width={640} height={966} src={ !darkThemeActive ? profilePicGradient.src : profilePicGradientDrk.src } alt={"Profile pic gradient"} />
-                                    <ProfileImage image={{src: profileImage?.src, alt: "peter aiello profile pic mobile"}} />                   
+                                    <ProfileImage mobileOnly={true} image={{src: profileImage?.src, alt: "peter aiello profile pic mobile"}} />                   
                                 </div>
                             </div>
                         }
@@ -149,10 +149,10 @@ export const Overview = ({
                 </div>
                 <div className="col-span-12 md:col-start-10 md:col-span-3 xl:col-start-9 xl:col-span-4">
                     <div className="flex flex-col justify-center md:justify-end w-full">
-                        <div className="hidden md:block relative">                                                                        
+                        <div className="relative">                                                                        
                             <Image className="profile-pic-blur-desktop z-[-1] absolute w-full h-full scale-150" quality={100} width={640} height={966} src={ !darkThemeActive ? profilePicGradient.src : profilePicGradientDrk.src } alt={"Profile pic gradient"} />
                             {profileImage?.src &&
-                                <ProfileImage image={{src: profileImage?.src, alt: "peter aiello profile pic desktop"}}  />                   
+                                <ProfileImage mobileOnly={false} image={{src: profileImage?.src, alt: "peter aiello profile pic desktop"}}  />                   
                             }
                         </div>
                         {skillGroups &&
