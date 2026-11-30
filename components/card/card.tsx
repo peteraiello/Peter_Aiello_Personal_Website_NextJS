@@ -8,6 +8,7 @@ import { Tags } from "../tag/tags";
 import { Button, buttonProps } from "../button";
 import { Heading } from "../typography/heading";
 import { StarIcon } from "../icons/star-icon";
+import { Asterisk } from "../icons/asterisk";
 
 export interface CardProps {
     /**
@@ -154,7 +155,9 @@ export const Card = ({
                                     </Heading>
                                 }
                                 {featured &&
-                                    <StarIcon />
+                                    <div className="w-[20px] h-[20px]">
+                                        <Asterisk />
+                                    </div>
                                 }
                             </div>
                             {tags && 
