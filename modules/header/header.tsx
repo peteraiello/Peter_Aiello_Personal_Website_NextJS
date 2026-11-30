@@ -98,9 +98,9 @@ export const Header = ({items}:HeaderProps) => {
                 </div>
 
                 {(items && items.length > 0) &&
-                    <div className="grid">
-                        <div className={cx("transition-all duration-300 ease-in-out overflow-hidden bg-darkGray block md:hidden", menuOpen ? "p-5 max-h-[9999px]" : "max-h-0 p-0")} id="mobile-menu-panel">
-                            <div className="flex flex-col gap-[37px]">
+                    <div className={cx(`transition-[grid-template-rows] duration-300 ease-in-out grid `, menuOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]" )}>
+                        <div className={cx("min-h-0 overflow-hidden bg-darkGray block md:hidden")} id="mobile-menu-panel">
+                            <div className="flex flex-col gap-[37px] p-5">
                                 <nav className="mobile-menu">
                                     <ul className="flex flex-col items-end gap-4">
                                         {items?.map((item, index) => {
