@@ -72,9 +72,11 @@ export const SectionWrapper = ({
                         </div>
                     </div>
             : theme === "portfolio" ?
-                    <div className="relative flex items-center gap-[10%] md:gap-x-[100px] my-[118px] z-[-10] overflow-visible">
-                        <div className="w-[40%] md:w-[60%]  absolute right-0 z-[2] overflow-x-clip">
-                           <div className="scale-150 md:scale-100"><TrackStraight /></div>
+                    <div className="relative flex items-center gap-[10%] md:gap-x-[100px] my-[118px] z-[-10]">
+                        <div className="w-[40%] md:w-[60%] absolute right-0 z-[2]">
+                           <div className="scale-150 md:scale-100">
+                                <TrackStraight />
+                            </div>
                         </div>
                         <div className="flex justify-center items-center w-[40%] absolute left-0">
                             <div className="w-[100px] z-[1]">
