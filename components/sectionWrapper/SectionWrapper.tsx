@@ -74,10 +74,8 @@ export const SectionWrapper = ({
                     </div>
             : theme === "portfolio" ?
                     <div className="relative flex items-center gap-[10%] md:gap-x-[100px] my-[118px] z-[-10]">
-                        <div className="w-[40%] md:w-[60%] absolute right-0 z-[2]">
-                           <div className="scale-150 md:scale-100">
-                                <TrackStraight />
-                            </div>
+                        <div className="w-[60%] absolute right-0 z-[2]">
+                            <TrackStraight />
                         </div>
                         <div className="flex justify-center items-center w-[40%] absolute left-0">
                             <div className="w-[100px] z-[1]">
@@ -112,7 +110,9 @@ export const SectionWrapper = ({
                         <div className="relative flex items-center justify-center">
                             <Image className="absolute scale-150 md:scale-100 z-[-10]" width={750} height={750} quality={100} alt={"Gradient portfolio section"} src={!darkThemeActive ? PortfolioGradient?.src : PortfolioGradientDrk?.src} />
                             <div className="relative w-[145px] scale-[80%] md:scale-100">
-                                <Asterisk />
+                                <div className="asterisk-graphic">
+                                    <Asterisk />
+                                </div>
                             </div>
                         </div>
                     </div>
