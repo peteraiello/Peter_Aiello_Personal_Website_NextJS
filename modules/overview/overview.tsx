@@ -6,8 +6,8 @@ import { ProfileLink, profileLinkProps } from "./profileLink";
 import { v4 as uuidv4} from 'uuid';
 import { Button, buttonProps } from "../../components/button/button";
 import { TextContent } from "../../components/typography/textContent";
-import { Card, CardProps } from "../../components/card/card";
-import {  CustomImage, customImageProps } from "../../components/image/image";
+import { CardProps } from "../../components/card/card";
+import { customImageProps } from "../../components/image/image";
 import { Tags } from "../../components/tag/tags";
 import { GreaterThanIcon } from "../../components/icons/greater-than-icon";
 import { LessThanIcon } from "../../components/icons/less-than-icon";
@@ -89,7 +89,7 @@ export const Overview = ({
                         {profileImage?.src && 
                             <div className="flex items-center justify-center md:hidden">     
                                 <div className="w-[60%] relative">
-                                    <Image className="profile-pic-blur-mobile z-[-1] absolute w-full h-full scale-150" quality={100} width={640} height={966} src={ !darkThemeActive ? profilePicGradient.src : profilePicGradientDrk.src } alt={"Profile pic gradient"} />
+                                    <Image className="z-[-1] absolute w-full h-full scale-150" quality={100} width={640} height={966} src={ !darkThemeActive ? profilePicGradient.src : profilePicGradientDrk.src } alt={"Profile pic gradient"} />
                                     <ProfileImage image={{src: profileImage?.src, alt: "peter aiello profile pic mobile"}} />                   
                                 </div>
                             </div>
