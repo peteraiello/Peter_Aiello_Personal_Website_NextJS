@@ -17,7 +17,7 @@ export const ProfileImage = ({
 
     return (
 
-        <div className={`${mobileOnly ? "flex items-center md:hidden" : "flex items-center justify-center relative"}`}>
+        <div className={`${mobileOnly ? "flex items-center md:hidden" : "hidden md:flex items-center justify-center relative"}`}>
 
             {image?.src &&
                 <div className="absolute w-full h-[122%] scale-[60%]">
