@@ -15,6 +15,7 @@ import PortfolioGradient from "../../public/images/gradients/portfolio-gradient.
 import Image from "next/image";
 import { Asterisk } from "../icons/asterisk";
 import cx from "classnames";
+import { AnimatedElement } from "../AnimatedElement/animated-element";
 
 interface SectionWrapperProps {
     /**
