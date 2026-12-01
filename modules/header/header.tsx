@@ -106,7 +106,7 @@ export const Header = ({items}:HeaderProps) => {
                                         {items?.map((item, index) => {
                                             return (
                                                 <li key={index}>
-                                                    <Link className="text-white font-transducer-extended" href={item?.href ? item?.href : ''}>{item?.label}</Link>
+                                                    <Link className="text-white transition-all duration-300 dark:hover:text-brandBlue hover:text-brandRed font-transducer-extended" href={item?.href ? item?.href : ''}>{item?.label}</Link>
                                                 </li>
                                             )
                                         })}

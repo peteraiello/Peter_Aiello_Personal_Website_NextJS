@@ -78,7 +78,7 @@ export const SectionWrapper = ({
                             <TrackStraight />
                         </div>
                         <div className="flex justify-center items-center w-[40%] absolute left-0">
-                            <div className="w-[75px] md:w-[125px] z-[1]">
+                            <div className="w-[100px] md:w-[125px] z-[1]">
                                 <ForwardSlash />
                             </div>
                             <Image width={750} height={750} className="absolute" quality={100} alt={"Gradient portfolio section"} src={!darkThemeActive ? PortfolioGradient?.src : PortfolioGradientDrk?.src} />

@@ -8,7 +8,7 @@ export const profileImg = {
 export const exampleProfile = {
     sectionId: "overview",
     name: 'Peter Aiello.',
-    jobTitle: 'Full-stack web developer',
+    jobTitle: `Full-stack<br /> web developer`,
     profileImg: profileImg,
     profileDesc: 
         `<p>Hi, I’m Peter, a web developer from the UK, now living in Canada. I have nine years of web development experience, with nearly five specializing in frontend.</p>

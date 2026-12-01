@@ -6,7 +6,7 @@ export const ForwardSlash = () => {
     const {darkThemeActive} = useContext(ThemeContext);
 
     return (
-        <div className="forward-slash-graphic">
+        <div className="forward-slash-graphic w-full h-full">
             {darkThemeActive ? 
                 <svg className="w-full h-full" width="125" height="145" viewBox="0 0 125 145" fill="none" xmlns="http://www.w3.org/2000/svg" xmlnsXlink="http://www.w3.org/1999/xlink">
                 <rect width="125" height="145" fill="url(#pattern0_2291_1305)"/>
@@ -18,7 +18,7 @@ export const ForwardSlash = () => {
                 </defs>
                 </svg>
             : 
-                <svg width="125" height="145" viewBox="0 0 125 145" fill="none" xmlns="http://www.w3.org/2000/svg" xmlnsXlink="http://www.w3.org/1999/xlink">
+                <svg className="w-full h-full" width="125" height="145" viewBox="0 0 125 145" fill="none" xmlns="http://www.w3.org/2000/svg" xmlnsXlink="http://www.w3.org/1999/xlink">
                 <rect width="125" height="145" fill="url(#pattern0_2291_967)"/>
                 <defs>
                 <pattern id="pattern0_2291_967" patternContentUnits="objectBoundingBox" width="1" height="1">

@@ -115,7 +115,9 @@ export const Overview = ({
                         }                                                        
                         {jobTitle && 
                             <div className="lg:mb-lg w-full md:w-[80%] xl:w-full pl-0 lg:pl-10">
-                                <Heading variant={"lighter"} hTag="2" fontSize={"lg"} fontStyle={'san-serif'} classes="font-normal">{jobTitle}</Heading>
+                                <Heading variant={"lighter"} hTag="2" fontSize={"lg"} fontStyle={'san-serif'} classes="font-normal">
+                                    {jobTitle}
+                                </Heading>
                             </div>
                         }
                         {links &&
