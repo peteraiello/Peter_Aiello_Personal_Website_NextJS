@@ -59,7 +59,7 @@ export const Header = ({items}:HeaderProps) => {
 
 
     return (
-            <header ref={headerRef} className={`fixed z-[100] w-full transition-all duration-300 text-darkGray dark:text-white ${headerScrolled === true ? 'dark:bg-darkGray bg-white' : 'bg-transparent md:bg-transparent dark:bg-darkGray'} `}>
+            <header ref={headerRef} className={`fixed z-[100] w-full transition-all duration-300 text-darkGray dark:text-white ${headerScrolled === true ? 'dark:bg-darkGray bg-white' : 'bg-transparent'} `}>
                 <div className="wrapper max-w-[1400px] px-5">
                     <div className="py-5 flex gap-10 items-center justify-between md:justify-normal">
                         <Link href={'/'} className={`focus:rounded-full transition-all duration-300 ${headerScrolled ? 'w-[50px] h-[50px]' : 'w-[88px] h-[88px]' }`}>

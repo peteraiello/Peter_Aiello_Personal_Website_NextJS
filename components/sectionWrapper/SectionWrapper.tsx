@@ -78,7 +78,7 @@ export const SectionWrapper = ({
                             <TrackStraight />
                         </div>
                         <div className="flex justify-center items-center w-[40%] absolute left-0">
-                            <div className="w-[100px] z-[1]">
+                            <div className="w-[75px] md:w-[125px] z-[1]">
                                 <ForwardSlash />
                             </div>
                             <Image width={750} height={750} className="absolute" quality={100} alt={"Gradient portfolio section"} src={!darkThemeActive ? PortfolioGradient?.src : PortfolioGradientDrk?.src} />
@@ -91,7 +91,7 @@ export const SectionWrapper = ({
                                 <div className="col-start-2 col-span-10 md:col-start-5 md:col-span-8">
                                     <div className="flex relative">
                                         <div className="flex absolute top-0 left-0 w-full h-full  items-center justify-center">
-                                            <Image quality={100} className="scale-100" fill={true} src={ darkThemeActive ? ArticleGradientBlue.src : ArticleGradientRed?.src} alt={"dark theme pattern"} />
+                                            <Image className="scale-100" quality={100} fill={true} src={ darkThemeActive ? ArticleGradientBlue.src : ArticleGradientRed?.src} alt={"dark theme pattern"} />
                                         </div> 
                                         <div className="relative w-full h-full">       
                                             <ArticlesTrack />
@@ -103,14 +103,14 @@ export const SectionWrapper = ({
                     </div>
             :theme === "experience" ?
                 <div className="flex items-center gap-[20%] md:gap-[50px] my-[50px] md:my-[118px] overflow-x-clip">
-                    <div className="w-[40%] md:w-[60%] scale-150 md:scale-100">
+                    <div className="w-[60%] scale-150 md:scale-100">
                         <TrackStraight />
                     </div>
-                    <div className="w-[60%] md:w-[40%]">    
+                    <div className="w-[40%]">    
                         <div className="relative flex items-center justify-center">
                             <Image className="absolute scale-150 md:scale-100 z-[-10]" width={750} height={750} quality={100} alt={"Gradient portfolio section"} src={!darkThemeActive ? PortfolioGradient?.src : PortfolioGradientDrk?.src} />
-                            <div className="relative w-[145px] scale-[80%] md:scale-100">
-                                <div className="asterisk-graphic">
+                            <div className="asterisk-graphic">
+                                <div className="w-[100px] md:w-[145px]">
                                     <Asterisk />
                                 </div>
                             </div>

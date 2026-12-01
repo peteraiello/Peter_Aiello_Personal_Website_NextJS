@@ -108,7 +108,7 @@
     }
 
     section:first-of-type {
-        @apply pb-md pt-xl md:pt-xxl md:pb-lg;
+        @apply pb-md pt-xxl md:pt-xxl md:pb-lg;
     }
 
     section + section {

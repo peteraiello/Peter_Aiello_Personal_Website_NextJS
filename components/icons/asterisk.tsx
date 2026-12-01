@@ -6,7 +6,7 @@ export const Asterisk = () => {
     const {darkThemeActive} = useContext(ThemeContext);
 
     return (
-        <div>
+        <>
             {darkThemeActive ? 
                 <svg className="w-full h-full" width="143" height="145" viewBox="0 0 143 145" fill="none" xmlns="http://www.w3.org/2000/svg" xmlnsXlink="http://www.w3.org/1999/xlink">
                     <rect width="143" height="145" fill="url(#pattern0_2291_1259)"/>
@@ -28,6 +28,6 @@ export const Asterisk = () => {
                     </defs>
                 </svg>
         }
-        </div>
+        </>
     )
 }
