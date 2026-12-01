@@ -74,7 +74,7 @@ export const Header = ({items}:HeaderProps) => {
                                             {items?.map((item, index) => {
                                                 return (
                                                     <li key={index}>
-                                                        <Link className="after:transition-all dark:after:border-brandBlue after:border-brandRed after:border-b after:block after:w-0 hover:after:w-full font-transducer font-normal transition-all duration-150 dark:hover:text-brandBlue hover:text-brandRed" href={item?.href ? item?.href : ''}>{item?.label}</Link>
+                                                        <Link className="m-0 leading-[0] after:transition-all dark:after:border-brandBlue after:border-brandRed after:border-b after:block after:w-0 hover:after:w-full font-transducer font-normal transition-all duration-150 dark:hover:text-brandBlue hover:text-brandRed" href={item?.href ? item?.href : ''}>{item?.label}</Link>
                                                     </li>
                                                 )
                                             })}
@@ -90,9 +90,9 @@ export const Header = ({items}:HeaderProps) => {
                                 }
                             </button>
                             
-                            <div className="hidden md:block">
-                                <ThemeToggleButton theme={"desktop"} />
-                            </div>
+                            <ThemeToggleButton theme={"desktop"} />
+
+
                         </div>                        
                     </div>                  
                 </div>
