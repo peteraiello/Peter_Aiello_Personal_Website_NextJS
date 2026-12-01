@@ -90,7 +90,7 @@ export const Overview = ({
                             <div className="grid grid-cols-12">                                                                      
                                 <div className="col-span-8 col-start-3">
                                     <div className="relative">
-                                        <Image className="profile-pic-blur-desktop z-[-1] absolute w-full h-full scale-150" quality={100} width={640} height={966} src={ !darkThemeActive ? profilePicGradient.src : profilePicGradientDrk.src } alt={"Profile pic gradient"} />
+                                        <Image className="profile-pic-blur-mobile z-[-1] absolute w-full h-full scale-150" quality={100} width={640} height={966} src={ !darkThemeActive ? profilePicGradient.src : profilePicGradientDrk.src } alt={"Profile pic gradient"} />
                                         {profileImage?.src &&
                                             <ProfileImage mobileOnly={false} image={{src: profileImage?.src, alt: "peter aiello profile pic desktop"}}  />                   
                                         }
@@ -115,7 +115,9 @@ export const Overview = ({
                         }                                                        
                         {jobTitle && 
                             <div className="lg:mb-lg w-full md:w-[80%] xl:w-full pl-0 lg:pl-10">
-                                <Heading variant={"lighter"} hTag="2" fontSize={"lg"} fontStyle={'san-serif'} classes="font-normal">{jobTitle}</Heading>
+                                <Heading variant={"lighter"} hTag="2" fontSize={"lg"} fontStyle={'san-serif'} classes="font-normal">
+                                    {jobTitle}
+                                </Heading>
                             </div>
                         }
                         {links &&
