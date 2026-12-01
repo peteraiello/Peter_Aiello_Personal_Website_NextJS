@@ -86,11 +86,17 @@ export const Overview = ({
             <div className="grid gap-sm grid-cols-12">
                 <div className="col-span-12 md:col-span-8 xl:col-span-7">
                     <div className="flex flex-col gap-[40px] md:gap-[60px] lg:gap-[80px]">                   
-                        <div className="block md:hidden relative">                                                                        
-                            <Image className="profile-pic-blur-desktop z-[-1] absolute w-full h-full scale-150" quality={100} width={640} height={966} src={ !darkThemeActive ? profilePicGradient.src : profilePicGradientDrk.src } alt={"Profile pic gradient"} />
-                            {profileImage?.src &&
-                                <ProfileImage mobileOnly={false} image={{src: profileImage?.src, alt: "peter aiello profile pic desktop"}}  />                   
-                            }
+                        <div className="block md:hidden">  
+                            <div className="grid grid-cols-12">                                                                      
+                                <div className="col-span-8 col-start-3">
+                                    <div className="relative">
+                                        <Image className="profile-pic-blur-desktop z-[-1] absolute w-full h-full scale-150" quality={100} width={640} height={966} src={ !darkThemeActive ? profilePicGradient.src : profilePicGradientDrk.src } alt={"Profile pic gradient"} />
+                                        {profileImage?.src &&
+                                            <ProfileImage mobileOnly={false} image={{src: profileImage?.src, alt: "peter aiello profile pic desktop"}}  />                   
+                                        }
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                         {name &&
                             <div className="flex items-center gap-[10px]">
