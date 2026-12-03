@@ -67,7 +67,9 @@ export const SectionWrapper = ({
                             <div className="flex items-center relative">
                             <Image quality={100} className="absolute left-[-25%] z-[-1] scale-[220%] md:scale-[100%]" width={640} height={424} src={!darkThemeActive ? InitialsGradient?.src : InitialsGradientDarkBg?.src} alt={"Initials gradient"} />                                
                                 <div className="relative w-[50%] scale-[175%] md:scale-100">
-                                    <Initials />
+                                    <div className="initials-wrapper">
+                                        <Initials />
+                                    </div>
                                 </div>
                             </div>
                         </div>
