@@ -85,6 +85,25 @@
         }
     }
 
+    /* @keyframes {
+        0% {
+            transform
+        }
+    } */
+
+    
+    /* .greater-than-icon {
+        animation: rotateY 10s infinite linear;
+        transform-origin: center;
+    } */
+
+    
+    /*
+    .less-than-icon {
+
+    }
+    */
+
     .logo-blue-lane {
         animation: rotate 10s infinite linear; 
         transform-origin: center;
