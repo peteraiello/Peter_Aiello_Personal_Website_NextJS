@@ -49,6 +49,8 @@
 
 @layer components {
 
+
+
     @keyframes rotateY {
         0% {
             transform: rotateY(0deg);
@@ -85,24 +87,37 @@
         }
     }
 
-    /* @keyframes {
+    @keyframes rotateX {
         0% {
-            transform
+            transform: rotateX(0);
         }
-    } */
-
-    
-    /* .greater-than-icon {
-        animation: rotateY 10s infinite linear;
-        transform-origin: center;
-    } */
-
-    
-    /*
-    .less-than-icon {
-
+        20% {
+            transform: rotateX(0);
+        }
+        40% {
+            transform: rotateX(360deg);
+        }
+        60% {
+            transform: rotateX(360deg);
+        }
+        80% {
+            transform: rotateX(0);
+        }
+        100% {
+            transform: rotateX(0);
+        }
     }
-    */
+
+    .gt-icon {
+        animation: rotateX 10s infinite linear;
+        transform-origin: center;
+    }
+
+    .lt-icon {
+        animation: rotateX 10s infinite linear;
+        animation-delay: 2.5s;
+        transform-origin: center;
+    }
 
     .logo-blue-lane {
         animation: rotate 10s infinite linear; 
