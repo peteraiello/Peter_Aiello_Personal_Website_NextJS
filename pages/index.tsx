@@ -94,7 +94,9 @@ export default function Home({
                         jobTitle={exampleProfile.jobTitle}
                         profileDesc={exampleProfile.profileDesc}
                         links={exampleProfile.links}
-                        profileImage={exampleProfile.profileImg}
+                        lightThemeImage={exampleProfile?.lightThemeImg}
+                        darkThemeImage={exampleProfile?.darkThemeImg}
+                        
                         resumeLink={
                             {
                                 label: exampleProfile.resumeLink.label,
@@ -144,7 +146,7 @@ export default function Home({
                         articles={latestPersonalBlog}     
                         noPublishedPostsMsg={'Coming soon'}                       
                     />    
-                                
+
                     <Form />
 
                     <Footer 
