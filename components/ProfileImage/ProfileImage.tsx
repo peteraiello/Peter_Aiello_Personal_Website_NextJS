@@ -6,10 +6,14 @@ import cx from "classnames";
 interface ProfileImageProps {
     mobileOnly?: boolean,
     image?: customImageProps
+    lightThemeImage?: customImageProps,
+    darkThemeImage?: customImageProps,
 }
 
 export const ProfileImage = ({
     mobileOnly,
+    lightThemeImage,
+    darkThemeImage,
     image   
 }:ProfileImageProps) => {
 
@@ -19,10 +23,16 @@ export const ProfileImage = ({
 
         <div className={`flex items-center justify-center relative"}`}>
 
-            {image?.src &&
+            {(darkThemeActive && darkThemeImage?.src) ?
                 <div className="absolute w-full h-[122%] scale-[60%]">
-                    <CustomImage src={image?.src} alt={image?.alt} fit={'cover'} />
+                    <CustomImage src={darkThemeImage?.src} alt={darkThemeImage?.alt} fit={'cover'} />
                 </div>
+            : 
+                <>
+                    <div className="absolute w-full h-[122%] scale-[60%]">
+                        <CustomImage src={lightThemeImage?.src} alt={lightThemeImage?.alt} fit={'cover'} />
+                    </div>
+                </>   
             }
 
             <svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" xmlnsXlink="http://www.w3.org/1999/xlink" viewBox="0 0 425.2 640.82">                

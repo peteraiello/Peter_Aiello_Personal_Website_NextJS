@@ -64,6 +64,14 @@ interface OverviewProps {
      * Custom Image
      */
     profileImage?: customImageProps,
+    /**
+     * Light theme image
+     */
+    lightThemeImage?: customImageProps
+    /** 
+     * Dark theme image
+     */
+    darkThemeImage?: customImageProps
 }
 
 export const Overview = ({
@@ -75,11 +83,12 @@ export const Overview = ({
     skillGroups,
     cards,
     id,
-    profileImage
+    profileImage,
+    darkThemeImage,
+    lightThemeImage
 }:OverviewProps) => { 
 
     const {darkThemeActive} = useContext(ThemeContext);
-
 
     return (
         <SectionWrapper id={id} theme={"overview"}>
@@ -91,8 +100,8 @@ export const Overview = ({
                                 <div className="col-span-8 col-start-3">
                                     <div className="relative">
                                         <Image className="profile-pic-blur-mobile z-[-1] absolute w-full h-full scale-150" quality={100} width={640} height={966} src={ !darkThemeActive ? profilePicGradient.src : profilePicGradientDrk.src } alt={"Profile pic gradient"} />
-                                        {profileImage?.src &&
-                                            <ProfileImage mobileOnly={false} image={{src: profileImage?.src, alt: "peter aiello profile pic desktop"}}  />                   
+                                        {(darkThemeImage?.src && lightThemeImage?.src) &&
+                                            <ProfileImage darkThemeImage={darkThemeImage} lightThemeImage={lightThemeImage} mobileOnly={false} image={{src: profileImage?.src, alt: "peter aiello profile pic desktop"}}  />                   
                                         }
                                     </div>
                                 </div>
@@ -157,8 +166,8 @@ export const Overview = ({
                     <div className="flex flex-col justify-center md:justify-end w-full">
                         <div className="hidden md:block relative">                                                                        
                             <Image className="profile-pic-blur-desktop z-[-1] absolute w-full h-full scale-150" quality={100} width={640} height={966} src={ !darkThemeActive ? profilePicGradient.src : profilePicGradientDrk.src } alt={"Profile pic gradient"} />
-                            {profileImage?.src &&
-                                <ProfileImage mobileOnly={false} image={{src: profileImage?.src, alt: "peter aiello profile pic desktop"}}  />                   
+                            {(darkThemeImage?.src || lightThemeImage?.src) &&
+                                <ProfileImage darkThemeImage={darkThemeImage} lightThemeImage={lightThemeImage} mobileOnly={false} image={{src: profileImage?.src, alt: "peter aiello profile pic desktop"}}  />                   
                             }
                         </div>
                         {skillGroups &&

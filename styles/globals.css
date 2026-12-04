@@ -108,6 +108,52 @@
         }
     }
 
+    @keyframes slideDown {
+        0% {
+            transform: translateY(-100%);
+        }
+        25% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(0);
+        }
+        75% {
+            transform: translateY(100%);
+        }
+        100% {
+            transform: translateY(100%);
+        }
+    }
+
+    @keyframes slideUp {
+        0% {
+            transform: translateY(100%);
+        }
+        25% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(0);
+        }
+        75% {
+            transform: translateY(-100%);
+        }
+        100% {
+            transform: translateY(-100%);
+        }
+    }
+
+    .p-initial {
+        animation: slideUp 4s infinite linear;
+        transform-origin: center;
+    }
+
+    .a-initial {
+        animation: slideDown 4s infinite linear;        
+        transform-origin: center; 
+    }
+
     .gt-icon {
         animation: rotateX 10s infinite linear;
         transform-origin: center;
