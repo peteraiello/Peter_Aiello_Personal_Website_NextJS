@@ -95,8 +95,7 @@ export default function Home({
                         profileDesc={exampleProfile.profileDesc}
                         links={exampleProfile.links}
                         lightThemeImage={exampleProfile?.lightThemeImg}
-                        darkThemeImage={exampleProfile?.darkThemeImg}
-                        
+                        darkThemeImage={exampleProfile?.darkThemeImg}                        
                         resumeLink={
                             {
                                 label: exampleProfile.resumeLink.label,
