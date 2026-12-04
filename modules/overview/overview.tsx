@@ -7,7 +7,7 @@ import { v4 as uuidv4} from 'uuid';
 import { Button, buttonProps } from "../../components/button/button";
 import { TextContent } from "../../components/typography/textContent";
 import { CardProps } from "../../components/card/card";
-import { customImageProps } from "../../components/image/image";
+import { CustomImage, customImageProps } from "../../components/image/image";
 import { Tags } from "../../components/tag/tags";
 import { GreaterThanIcon } from "../../components/icons/greater-than-icon";
 import { LessThanIcon } from "../../components/icons/less-than-icon";
@@ -163,9 +163,11 @@ export const Overview = ({
                     </div>                 
                 </div>
                 <div className="col-span-12 md:col-start-10 md:col-span-3 xl:col-start-9 xl:col-span-4">
-                    <div className="flex flex-col justify-center md:justify-end w-full">
-                        <div className="hidden md:block relative">                                                                        
-                            <Image className="profile-pic-blur-desktop z-[-1] absolute w-full h-full scale-150" quality={100} width={640} height={966} src={ !darkThemeActive ? profilePicGradient.src : profilePicGradientDrk.src } alt={"Profile pic gradient"} />
+                    <div className="flex flex-col justify-center md:justify-end w-full h-full">
+                        <div className="hidden md:block relative h-[inherit]">                                                                        
+                            <div className="absolute w-full h-full z-[-1] top-0 bottom-0 scale-150">
+                                <CustomImage fit={"cover"} src={ !darkThemeActive ? profilePicGradient.src : profilePicGradientDrk.src } alt={"Profile pic gradient"} />
+                            </div>
                             {(darkThemeImage?.src || lightThemeImage?.src) &&
                                 <ProfileImage darkThemeImage={darkThemeImage} lightThemeImage={lightThemeImage} mobileOnly={false} image={{src: profileImage?.src, alt: "peter aiello profile pic desktop"}}  />                   
                             }
