@@ -1,13 +1,13 @@
-import React from 'react';
-import {Gradient} from '../components/gradients/gradient';
 import { Html, Head, Main, NextScript } from "next/document";
+import {MetaDescription, MetaContent} from "../content/meta-content";
 
 export default function Document() {
 
     return (
         <Html lang="en">
             <Head>
-                <meta name="description" content="Frontend Developer, specialising in React, JavaScript and UI" />
+                <title>{MetaContent?.title ? MetaContent?.title : "Peter Aiello | Full-stack developer"}</title>
+                <meta name="description" content={MetaDescription?.home ? MetaDescription : "Working with Next.js, Sanity and TypeScript"} />
                 <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
                 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
                 <link rel="shortcut icon" href="/favicon.ico" />

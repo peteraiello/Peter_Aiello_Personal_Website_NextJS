@@ -25,9 +25,10 @@ export const exampleProfile = {
     lightThemeImg: profileLightTheme,
     darkThemeImg: profileDarkTheme,
     profileDesc: 
-        `<p>Hi, I’m Peter, a web developer from the UK, now living in Canada. I have nine years of web development experience, with nearly five specializing in frontend.</p>
-        <p>I’ve built websites and component libraries for clients in engineering, automotive (including electric vehicles), finance and charities, using modern headless stacks like Next.js, TypeScript and Sanity.</p>
-        <p>My strength lies in my resilience to see complex projects through to completion. Outside work, I’m an avid runner and have completed four marathons. </p>`,
+        `<p>Hi, I’m Peter, a web developer from the UK, now living in Canada. I have nine years of web development experience, including five years working for an award-winning London-based design agency.</p>
+        <p>I’ve built websites and component libraries for multinational clients in engineering, automotive and finance, including the world’s largest geotechnical engineering company (Keller) and one of India’s most prominent car manufacturers (Mahindra).</p>
+        <p>I use modern technologies such as Next.js, Sanity, and TypeScript, and I combine visual design skills with technical competency. My strength is my resilience in seeing complex projects through to completion.</p>
+        <p>Outside work, I’m an avid runner and have completed four marathons.</p>`,
     links: 
         [
             {preLabel: 'EM', label: 'hello@peteraiello.dev', customLink: {href: 'mailto:hello@peteraiello.dev'}},
