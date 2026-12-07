@@ -13,6 +13,7 @@
   "dependencies": {
     "@storybook/addon-postcss": "^2.0.0",
     "@tailwindcss/typography": "tailwindcss/typography",
+    "@vercel/og": "^1.0.3",
     "autoprefixer": "^10.4.15",
     "classnames": "^2.3.2",
     "date-fns": "^2.30.0",

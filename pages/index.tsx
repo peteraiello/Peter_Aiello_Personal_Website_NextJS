@@ -22,6 +22,7 @@ import { ExperienceData } from '../content/experience-content';
 import { Footer } from '../modules/footer/footer';
 import { FooterData } from '../modules/footer/footer-data';
 import { Form } from "../modules/form/form";
+import { MetaContent } from '../content/meta-content';
 
 interface IndexProps {
     latestPersonalBlog: ArticleProps[]
@@ -77,17 +78,22 @@ export default function Home({
     }, []);
 
     return (
-        <>
+        <>  
             <Head>
-                <title>{'Peter Aiello | Full stack developer in Canada'}</title>                
-            </Head>
-
+                <title>{MetaContent?.title ? MetaContent?.title : "Peter Aiello | Full-stack developer"}</title>
+          
+                <meta 
+                    property="og:image"
+                    content={
+                        process.env.NEXT_PUBLIC_ENVIRONMENT === "local" ? process.env.NEXT_PUBLIC_LOCAL_URL + "/api/og"
+                        : process.env.NEXT_PUBLIC_ENVIRONMENT === "staging" ? process.env.NEXT_PUBLIC_STAGING_URL + "/api/og"
+                        : process.env.NEXT_PUBLIC_PRODUCTION + "/api/og"
+                    }
+                />
+            </Head>      
             <ThemeProvider>        
-
-                <AppWrapper>                
-                    
+                <AppWrapper>                                
                     <Header items={navItems?.items} />
-
                     <Overview
                         id={exampleProfile.sectionId}
                         name={exampleProfile.name}
