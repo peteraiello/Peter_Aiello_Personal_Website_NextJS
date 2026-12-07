@@ -80,8 +80,7 @@ export default function Home({
     return (
         <>  
             <Head>
-                <title>{MetaContent?.title ? MetaContent?.title : "Peter Aiello | Full-stack developer"}</title>
-          
+                <title>{MetaContent?.title ? MetaContent?.title : "Peter Aiello | Full-stack developer"}</title>          
                 <meta 
                     property="og:image"
                     content={
