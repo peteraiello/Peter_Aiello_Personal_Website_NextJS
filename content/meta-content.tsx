@@ -3,5 +3,5 @@ export const MetaContent = {
 }
 
 export const MetaDescription = {
-    home: "Full-stack developer with over nine years of combined agency experience, specializing in modern tech stack using Next.js, Sanity and TypeScript",
+    home: "Full-stack developer with over nine years of combined agency experience, specializing in modern tech stack using React, Next.js, Sanity and TypeScript",
 }
