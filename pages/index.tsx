@@ -149,7 +149,7 @@ export default function Home({
                     <Articles
                         id={'blog'}
                         title={'Blog'}
-                        subtitle={"I enjoy writing about web development to improve my skills and knowledge. I use AI to help generate ideas, research topics, and help me write, hopefully without losing my own voice."} 
+                        subtitle={"I enjoy writing about web development to improve my skills and knowledge. I use AI to help generate ideas, research topics, and help me write, without losing my own voice."} 
                         articles={latestPersonalBlog}     
                         noPublishedPostsMsg={'Coming soon'}                       
                     />    
