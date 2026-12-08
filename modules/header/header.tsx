@@ -33,7 +33,6 @@ export const Header = ({items}:HeaderProps) => {
     const [headerScrolled, setHeaderScrolled] = useState(false);
 
     const mobileMenuClicked = () => {
-        console.log('mobile menu clicked!');
         setMenuOpen(!menuOpen)
     }
 
