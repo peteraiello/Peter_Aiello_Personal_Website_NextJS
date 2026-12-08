@@ -140,7 +140,7 @@ const WealthtimeCard = {
 
 export const exampleProjectData = {
     id: 'projects',
-    title: 'Portfolio',
+    title: 'Projects',
     layout: 'alternating',
     filters: {
         skills: ["Technical Skills", "JavaScript", "TypeScript", "React", "Next", "Sanity", "Storybook", "Tailwind CSS", "Figma"],
