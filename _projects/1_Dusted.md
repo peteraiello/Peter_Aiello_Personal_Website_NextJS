@@ -3,7 +3,7 @@ id: 'dusted'
 status: 'published'
 thumbnail: {
   src: '/images/projects/dusted.jpg',
-  alt: 'Dusted'
+  alt: 'Screenshot of Dusted homepage'
 }
 gallery: [
   {

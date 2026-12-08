@@ -81,17 +81,14 @@ export const Header = ({items}:HeaderProps) => {
                                     </nav>
                             }        
 
-                            <button onClick={mobileMenuClicked} className="flex md:hidden justify-center items-center w-[50px] h-[50px]" aria-expanded={menuOpen} id={"mobile-menu-panel"}>
+                            <button aria-label="Mobile menu button" onClick={mobileMenuClicked} className="flex md:hidden justify-center items-center w-[50px] h-[50px]" aria-expanded={menuOpen} id={"mobile-menu-panel"}>
                                 {menuOpen ?                                  
                                     <MobileMenuClosed />
                                     :
                                     <MobileMenuOpen /> 
                                 }
-                            </button>
-                            
+                            </button>                            
                             <ThemeToggleButton theme={"desktop"} />
-
-
                         </div>                        
                     </div>                  
                 </div>
