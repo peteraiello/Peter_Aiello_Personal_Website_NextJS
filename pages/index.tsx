@@ -1,7 +1,7 @@
 import {Header} from '../modules/header';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
-import React, {useEffect, useState, useContext, useCallback} from "react";
+import React, {useEffect, useState} from "react";
 import navItems from '../data/navItems.json';
 import { Overview } from '../modules/overview/overview';
 import { buttonIconType } from '../components/button';

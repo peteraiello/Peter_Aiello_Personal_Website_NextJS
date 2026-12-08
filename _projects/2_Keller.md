@@ -3,7 +3,7 @@ id: 'keller'
 status: 'published'
 thumbnail: {
   src: '/images/projects/keller/keller_hero_carousel.jpg',
-  alt: 'Keller'
+  alt: 'Screenshot of Keller storybook'
 }
 gallery: [
   {

@@ -3,7 +3,7 @@ id: 'pidg'
 status: 'published'
 thumbnail: {
   src: '/images/projects/PIDG.jpg',
-  alt: 'PIDG homepage'
+  alt: 'Screenshot of PIDG homepage'
 }
 featuredImage: {
   src: '/images/projects/PIDG_portrait.jpg',
