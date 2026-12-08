@@ -22,8 +22,7 @@ import { ExperienceData } from '../content/experience-content';
 import { Footer } from '../modules/footer/footer';
 import { FooterData } from '../modules/footer/footer-data';
 import { Form } from "../modules/form/form";
-import { MetaContent } from '../content/meta-content';
-import { usePathname, useSearchParams } from 'next/navigation';
+import { HomeMetaData } from '../content/meta-content';
 
 interface IndexProps {
     latestPersonalBlog: ArticleProps[]
@@ -38,11 +37,9 @@ export default function Home({
     allProjects
 }:IndexProps) {
 
-    const searchParams = useSearchParams()
+    const params = new URLSearchParams({title: HomeMetaData?.ogTitle, subtitle: HomeMetaData?.ogSubtitle});
 
     const router = useRouter();
-
-    const pathname = usePathname();
 
     const [activeCard, setActiveCard] = useState({
         status: "published",
@@ -57,20 +54,8 @@ export default function Home({
         content: "",
     } as CardProps);
 
-    const createQueryString = useCallback(
-        (name: string, value: string) => {
-            const params = new URLSearchParams(searchParams?.toString())
-            params.set(name, value)
-
-            return params.toString()
-        },
-        [searchParams]
-    )
-
 
     useEffect(() => {
-
-        router.push(pathname + '?' + createQueryString('title', 'Super Dev'));
 
         if(router.asPath.includes("#")) {
             
@@ -97,13 +82,13 @@ export default function Home({
     return (
         <>  
             <Head>
-                <title>{MetaContent?.title ? MetaContent?.title : "Peter Aiello | Full-stack developer"}</title>
+                <title>{HomeMetaData?.title ? HomeMetaData?.title : "Peter Aiello | Full-stack developer"}</title>
                 <meta 
                     property="og:image"                
                     content={
-                        process.env.NEXT_PUBLIC_ENVIRONMENT === "local" ? process.env.NEXT_PUBLIC_LOCAL_URL + "/api/og"
-                        : process.env.NEXT_PUBLIC_ENVIRONMENT === "staging" ? process.env.NEXT_PUBLIC_STAGING_URL + "/api/og"
-                        : process.env.NEXT_PUBLIC_PRODUCTION + "/api/og"
+                        process.env.NEXT_PUBLIC_ENVIRONMENT === "local" ? process.env.NEXT_PUBLIC_LOCAL_URL + `/api/og?${params}`
+                        : process.env.NEXT_PUBLIC_ENVIRONMENT === "staging" ? process.env.NEXT_PUBLIC_STAGING_URL + `/api/og?${params}`
+                        : process.env.NEXT_PUBLIC_PRODUCTION + `/api/og?${params}`
                     }
                 />
             </Head>      

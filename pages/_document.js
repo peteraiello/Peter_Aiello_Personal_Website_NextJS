@@ -1,12 +1,12 @@
 import { Html, Head, Main, NextScript } from "next/document";
-import {MetaDescription} from "../content/meta-content";
+import {HomeMetaData} from "../content/meta-content";
 
 export default function Document() {
 
     return (
         <Html lang="en">
             <Head>
-                <meta name="description" content={MetaDescription?.home ? MetaDescription?.home : "Working with Next.js, Sanity and TypeScript"} />
+                <meta name="description" content={HomeMetaData?.description ? HomeMetaData?.description : "Developer working with Next.js, Sanity and TypeScript"} />
                 <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
                 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
                 <link rel="shortcut icon" href="/favicon.ico" />
