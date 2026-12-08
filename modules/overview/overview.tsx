@@ -166,7 +166,7 @@ export const Overview = ({
                     <div className="flex flex-col justify-center md:justify-end w-full h-full">
                         <div className="hidden md:block relative h-[inherit]">                                                                        
                             <div className="absolute w-full h-full z-[-1] top-0 bottom-0 scale-150">
-                                <CustomImage fit={"cover"} src={ !darkThemeActive ? profilePicGradient.src : profilePicGradientDrk.src } alt={"Profile pic gradient"} />
+                                <CustomImage isGradient={true} fit={"cover"} src={ !darkThemeActive ? profilePicGradient.src : profilePicGradientDrk.src } alt={"Profile pic gradient"} />
                             </div>
                             {(darkThemeImage?.src || lightThemeImage?.src) &&
                                 <ProfileImage darkThemeImage={darkThemeImage} lightThemeImage={lightThemeImage} mobileOnly={false} image={{src: profileImage?.src, alt: "peter aiello profile pic desktop"}}  />                   

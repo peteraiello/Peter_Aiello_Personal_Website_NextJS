@@ -21,21 +21,9 @@ export const ProfileImage = ({
 
     return (
 
-        <div className={`flex items-center justify-center relative"}`}>
+        <div className={`flex items-center justify-center relative`}>
 
-            {(darkThemeActive && darkThemeImage?.src) ?
-                <div className="absolute w-full h-[122%] scale-[60%]">
-                    <CustomImage src={darkThemeImage?.src} alt={darkThemeImage?.alt} fit={'cover'} />
-                </div>
-            : 
-                <>
-                    <div className="absolute w-full h-[122%] scale-[60%]">
-                        <CustomImage src={lightThemeImage?.src} alt={lightThemeImage?.alt} fit={'cover'} />
-                    </div>
-                </>   
-            }
-
-            <svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" xmlnsXlink="http://www.w3.org/1999/xlink" viewBox="0 0 425.2 640.82">                
+            <svg className="z-10" id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" xmlnsXlink="http://www.w3.org/1999/xlink" viewBox="0 0 425.2 640.82">                
 
             <defs>              
                 <clipPath id="clippath">
@@ -89,9 +77,15 @@ export const ProfileImage = ({
                         <path className={`${darkThemeActive === false ? "fill-[#fe7571]" : "fill-[#6c90ff]" }`} d="M404.68,480.01c-2.69,9.96-6.13,19.62-10.26,28.9v29.44c3.73-6.14,7.15-12.49,10.26-19.02v-39.32Z"/>
                     </g>
                 </g>
-             </g>
+            </g>
             </svg>
-        </div>
-        
+            <div className="absolute w-full h-full scale-75">
+                    {(darkThemeActive && darkThemeImage?.src) ?
+                        <CustomImage src={darkThemeImage?.src} alt={darkThemeImage?.alt} fit={'contain'} />
+                    :
+                        <CustomImage src={lightThemeImage?.src} alt={lightThemeImage?.alt} fit={'contain'} />
+                    }   
+            </div>
+        </div>        
     )
 }
