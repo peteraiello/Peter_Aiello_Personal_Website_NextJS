@@ -122,7 +122,6 @@ export const CustomImage = ({
         <div className={
             cx(
                 `relative`,              
-                getIsRounded(rounded as roundedType),
                 getAspectRatio(size as imageSizeType),
                 dropShadow && `drop-shadow-lg`,
             )        
@@ -135,6 +134,7 @@ export const CustomImage = ({
                         fill
                         className={
                             cx( 
+                                getIsRounded(rounded as roundedType),
                                 getBorder(border as boolean),
                                 getObjectFit(fit as fitType)
 

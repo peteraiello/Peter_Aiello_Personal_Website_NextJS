@@ -88,7 +88,8 @@ export default function Home({
                     content={
                         process.env.NEXT_PUBLIC_ENVIRONMENT === "local" ? process.env.NEXT_PUBLIC_LOCAL_URL + `/api/og?${params}`
                         : process.env.NEXT_PUBLIC_ENVIRONMENT === "staging" ? process.env.NEXT_PUBLIC_STAGING_URL + `/api/og?${params}`
-                        : process.env.NEXT_PUBLIC_PRODUCTION + `/api/og?${params}`
+                        : process.env.NEXT_PUBLIC_ENVIRONMENT === "production" ? process.env.NEXT_PUBLIC_PRODUCTION + `/api/og?${params}`
+                        : `/api/og?${params}`
                     }
                 />
             </Head>      
