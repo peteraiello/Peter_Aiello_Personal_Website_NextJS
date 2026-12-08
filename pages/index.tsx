@@ -1,7 +1,7 @@
 import {Header} from '../modules/header';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
-import React, {useEffect, useState, useContext} from "react";
+import React, {useEffect, useState, useContext, useCallback} from "react";
 import navItems from '../data/navItems.json';
 import { Overview } from '../modules/overview/overview';
 import { buttonIconType } from '../components/button';
@@ -23,6 +23,7 @@ import { Footer } from '../modules/footer/footer';
 import { FooterData } from '../modules/footer/footer-data';
 import { Form } from "../modules/form/form";
 import { MetaContent } from '../content/meta-content';
+import { usePathname, useSearchParams } from 'next/navigation';
 
 interface IndexProps {
     latestPersonalBlog: ArticleProps[]
@@ -37,7 +38,11 @@ export default function Home({
     allProjects
 }:IndexProps) {
 
+    const searchParams = useSearchParams()
+
     const router = useRouter();
+
+    const pathname = usePathname();
 
     const [activeCard, setActiveCard] = useState({
         status: "published",
@@ -52,8 +57,20 @@ export default function Home({
         content: "",
     } as CardProps);
 
+    const createQueryString = useCallback(
+        (name: string, value: string) => {
+            const params = new URLSearchParams(searchParams?.toString())
+            params.set(name, value)
+
+            return params.toString()
+        },
+        [searchParams]
+    )
+
 
     useEffect(() => {
+
+        router.push(pathname + '?' + createQueryString('title', 'Super Dev'));
 
         if(router.asPath.includes("#")) {
             
@@ -82,7 +99,7 @@ export default function Home({
             <Head>
                 <title>{MetaContent?.title ? MetaContent?.title : "Peter Aiello | Full-stack developer"}</title>
                 <meta 
-                    property="og:image"
+                    property="og:image"                
                     content={
                         process.env.NEXT_PUBLIC_ENVIRONMENT === "local" ? process.env.NEXT_PUBLIC_LOCAL_URL + "/api/og"
                         : process.env.NEXT_PUBLIC_ENVIRONMENT === "staging" ? process.env.NEXT_PUBLIC_STAGING_URL + "/api/og"
