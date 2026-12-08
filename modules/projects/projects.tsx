@@ -73,7 +73,8 @@ export const Projects = ({
 
             if(Boolean(projects)) {
                  projects?.map((project) => {            
-                    const newProjectTags = project?.tags?.map((tag) => {return tag?.toLowerCase()?.replace(" ", "-")});
+                    console.log(project?.tags);
+                    const newProjectTags = project?.tags?.map((tag) => {return tag?.toLowerCase()?.replace(" ", "-")?.replace(".", "")});
                     const newProject = {...project, tags: newProjectTags}
                     projectsDataLowercaseSkills.push(newProject);
                  })
