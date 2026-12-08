@@ -27,7 +27,7 @@ export const ExperienceData = {
             position: 'Freelance Web Designer',
             date: '2014 - Apr 2016',
             description: 
-                `While working part-time, I also freelanced as a web designer for a local museum and a hypnotherapy and teaching centre. The project won an award, and the branding was used several years after completion!`,
+                `While working part-time, I also freelanced as a web designer for a local museum as well as a hypnotherapy and teaching centre. The museum project won an award, and the branding was used several years after completion!`,
         },
         {
             position: 'Design Intern',
