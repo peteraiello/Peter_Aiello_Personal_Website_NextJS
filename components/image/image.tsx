@@ -43,6 +43,10 @@ export interface customImageProps {
      * Object fit
      */
     fit?: fitType
+    /**
+     * Is Gradient?
+     */
+    isGradient?: boolean
 }
 
 export const CustomImage = ({
@@ -53,7 +57,8 @@ export const CustomImage = ({
     size,
     dropShadow,
     caption,
-    border
+    border,
+    isGradient
 }:customImageProps) => {
 
     const getBorder = (border: boolean) => {
@@ -122,7 +127,6 @@ export const CustomImage = ({
         <div className={
             cx(
                 `relative`,              
-                getIsRounded(rounded as roundedType),
                 getAspectRatio(size as imageSizeType),
                 dropShadow && `drop-shadow-lg`,
             )        
@@ -135,6 +139,7 @@ export const CustomImage = ({
                         fill
                         className={
                             cx( 
+                                getIsRounded(rounded as roundedType),
                                 getBorder(border as boolean),
                                 getObjectFit(fit as fitType)
 
@@ -156,6 +161,7 @@ export const CustomImage = ({
                     fill
                     className={
                         cx(
+                            isGradient && `overflow-visible`,
                             getObjectFit(fit as fitType),
                             getBorder(border as boolean)
                         )
