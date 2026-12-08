@@ -1,0 +1,15 @@
+yarn run v1.22.22
+$ next lint
+- info Loaded env from /Users/peteraiello/repos/Peter_Aiello_Personal_Website_NextJS/.env.local
+
+./pages/api/blog/[slug].js
+8:1  Warning: Assign arrow function to a variable before exporting as module default  import/no-anonymous-default-export
+
+./pages/index.tsx
+77:8  Warning: React Hook useEffect has missing dependencies: 'allProjects' and 'router.asPath'. Either include them or remove the dependency array.  react-hooks/exhaustive-deps
+
+./components/Typewriter/Typewriter.tsx
+19:8  Warning: React Hook useEffect has a missing dependency: 'count'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+
+info  - Need to disable some ESLint rules? Learn more here: https://nextjs.org/docs/basic-features/eslint#disabling-rules
+Done in 2.85s.

@@ -19,6 +19,10 @@ export interface buttonProps {
      * icon
      */
     icon?: buttonIconType,
+    /** 
+     * True / False
+    */
+    border?: boolean,
     /**
      * On click 
      */
@@ -29,34 +33,41 @@ export const Button = ({
     label,
     href,
     icon,
-    onClick
+    onClick, 
+    border
 }: buttonProps) => {
 
-    const base = `drop-shadow-lg cursor button group bg-transparent px-5 py-2`;
+    const base = `drop-shadow-lg cursor button group px-5 py-2 bg-black border-[2px] dark:hover:text-white dark:hover:bg-transparent dark:hover:border-white border-transparent hover:border-darkGray hover:bg-transparent hover:text-darkGray dark:bg-white rounded-[10px]`;
 
-    const typography = `text-brandBlue dark:text-brandGold text-sm tracking-wide uppercase font-bold`;
+    const typography = `text-brandRed dark:text-brandBlue text-sm tracking-wide font-bold font-transducer`;
     
-    const border = `ring-1 ring-brandBlue dark:ring-brandGold rounded-[10px]`;
-
-    const animationHover = `transition-all duration-300 ease-in-out hover:bg-brandBlue hover:text-white hover:dark:bg-brandGold hover:dark:text-darkGray`;
+    const animationHover = `transition-all duration-300 ease-in-out`;
     
     return (
         <div className="flex gap-3">
-            <Link href={href} onClick={onClick} className={cx(base, typography, border, animationHover)} target={icon === 'new-window' ? '_blank' : '_self'}>
-                <div className="flex items-center gap-x-3">
-                {label}
-                {icon === 'download' &&
-                    <div className="h-[16px]">
-                        <DownloadIcon />
+            {href &&
+                <Link href={href} onClick={onClick} className={cx( 
+                    base, 
+                    typography, 
+                    animationHover,
+                    border && "border-2 dark:border-brandBlueLighter"
+                )} 
+                    target={icon === 'new-window' ? '_blank' : '_self'}>
+                    <div className="flex items-center gap-x-3">
+                    {label}
+                    {icon === 'download' &&
+                        <div className="h-[16px]">
+                            <DownloadIcon />
+                        </div>
+                    }
+                    {icon === 'new-window' &&
+                        <div className="h-[16px] hidden">
+                        <NewWindowIcon />
+                        </div>
+                    }
                     </div>
-                }
-                {icon === 'new-window' &&
-                    <div className="h-[16px] hidden">
-                       <NewWindowIcon />
-                    </div>
-                }
-                </div>
-            </Link>
+                </Link>
+            }
         </div>
     )
 }

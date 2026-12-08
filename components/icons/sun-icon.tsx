@@ -2,7 +2,7 @@ import React from "react";
 
 export const SunIcon = () => {
     return(
-        <svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 113.39 113.39" className="h-full">
+        <svg className="h-full w-full" id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 113.39 113.39">
           <g id="Layer_1-2" data-name="Layer 1">
             <g>
               <path className={"fill-[#ff5b56]"} d="M112.25,68.03c.74-3.66,1.14-7.46,1.14-11.34C113.39,25.38,88,0,56.69,0S0,25.38,0,56.69c0,3.88.39,7.67,1.14,11.34h111.11Z"/>

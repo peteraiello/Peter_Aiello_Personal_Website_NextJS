@@ -8,6 +8,7 @@ import { Tags } from "../tag/tags";
 import { Button, buttonProps } from "../button";
 import { Heading } from "../typography/heading";
 import { StarIcon } from "../icons/star-icon";
+import { Asterisk } from "../icons/asterisk";
 
 export interface CardProps {
     /**
@@ -46,6 +47,10 @@ export interface CardProps {
      * Industry (i.e. Marketing, New Media)
      */
     industry?: string,
+    /** 
+     * Agency (i.e. the name of the agency where the work was completed) 
+     */
+    agency?: string,
     /**
      * Excerpt
      */
@@ -83,6 +88,7 @@ export const Card = ({
     thumbnail,
     featuredImage,
     gallery,
+    agency,
     tags,
     excerpt,
     content,
@@ -96,7 +102,7 @@ export const Card = ({
 
     const router = useRouter();
 
-    const clickHandler = (event) => {
+    const clickHandler = (event: React.MouseEvent<HTMLButtonElement>) => {
 
         /* don't let the page jump by calling prevent default function */
         event.preventDefault();
@@ -113,11 +119,12 @@ export const Card = ({
                 thumbnail: thumbnail,
                 featuredImage: featuredImage,
                 tags: tags,
+                agency: agency,
                 buttonLink: buttonLink,
                 gallery: gallery,
             }
         )            
-        toggleModal()
+        toggleModal !== undefined && toggleModal()
     }
 
     return (
@@ -135,11 +142,11 @@ export const Card = ({
                         />
                     }
                     <div className="flex flex-col h-full p-5">
-                        <div className="flex flex-col gap-2">
+                        <div className="flex flex-col gap-4">
                             <div className="title-wrapper flex flex-row gap-2 items-center">
                                 {title &&
                                     <Heading 
-                                        fontSize={"text-2xl"} 
+                                        fontSize={"md"} 
                                         fontStyle={"san-serif"} 
                                         weight={"bold"}
                                         hTag={"3"}
@@ -148,12 +155,14 @@ export const Card = ({
                                     </Heading>
                                 }
                                 {featured &&
-                                    <StarIcon />
+                                    <div className="w-[20px] h-[20px]">
+                                        <Asterisk />
+                                    </div>
                                 }
                             </div>
-                            {Boolean(tags?.length > 0) && 
+                            {tags && 
                                 <Tags tags={tags} />
-                            }
+                            }                    
                             {excerpt &&
                                 <div className="pb-5 md:pb-0">
                                     <TextContent>
@@ -167,9 +176,9 @@ export const Card = ({
                                 {buttonLink?.label &&
                                     <div className="lg:mt-5">
                                         <Button 
-                                            href={"#"}
+                                            href={`#${id}`}
                                             label={"Learn More"}
-                                            onClick={(event) => clickHandler(event)}                                            
+                                            onClick={clickHandler}                                                                                        
                                         />
                                     </div>
                                 }

@@ -63,7 +63,7 @@ export const Projects = ({
 
     useEffect(() => {
 
-        if(Boolean(projects?.length > 0)) {
+        if(Boolean(projects)) {
             
             let projectsDataLowercaseSkills = [] as any;
 
@@ -71,9 +71,10 @@ export const Projects = ({
 
             let filteredByIndustry = [] as any;
 
-            if(Boolean(projects?.length > 0)) {
+            if(Boolean(projects)) {
                  projects?.map((project) => {            
-                    const newProjectTags = project?.tags?.map((tag) => {return tag?.toLowerCase()?.replace(" ", "-")});
+                    console.log(project?.tags);
+                    const newProjectTags = project?.tags?.map((tag) => {return tag?.toLowerCase()?.replace(" ", "-")?.replace(".", "")});
                     const newProject = {...project, tags: newProjectTags}
                     projectsDataLowercaseSkills.push(newProject);
                  })
@@ -88,61 +89,76 @@ export const Projects = ({
             }
 
             /* Skill selected AND industry selected */
-            if((selectedSkillsFilter !== "skills") && (selectedIndustryFilter !== "industry-sector")) {  
+            if((selectedSkillsFilter !== "technical-skills") && (selectedIndustryFilter !== "industry-sector")) {  
                 filteredByIndustry = filteredBySkills?.filter((project) => {return project?.industry?.toLowerCase() === selectedIndustryFilter});
                 const titles = filteredByIndustry?.map((project => project?.title));
-                setFilteredProjects(projects?.filter((project) => {return titles?.includes(project?.title)}))
+                setFilteredProjects(
+                    projects?.filter((project) => titles?.includes(project?.title)) ?? []
+                )
             /* Skill NOT selected AND industry selected */
-            } else if((selectedSkillsFilter === "skills") && (selectedIndustryFilter !== "industry-sector")) {
+            } else if((selectedSkillsFilter === "technical-skills") && (selectedIndustryFilter !== "industry-sector")) {
                 filteredByIndustry = projects?.filter((project) => {return project?.industry?.toLowerCase() === selectedIndustryFilter})
                 setFilteredProjects(filteredByIndustry);
             /* Skill selected AND industry NOT selected */
-            } else if((selectedSkillsFilter !== "skills") && (selectedIndustryFilter === "industry-sector")) {
+            } else if((selectedSkillsFilter !== "technical-skills") && (selectedIndustryFilter === "industry-sector")) {
                 const titles = filteredBySkills?.map((project => project?.title));
-                setFilteredProjects(projects?.filter((project) => {return titles?.includes(project?.title)}))                        
+                setFilteredProjects(
+                    projects?.filter((project) => titles?.includes(project?.title)) ?? []
+                )
             /* Skill NOT selected AND industry NOT selected */
-            } else if (selectedSkillsFilter === "skills" && selectedIndustryFilter === "industry-sector") {
-                setFilteredProjects(projects);
+            } else if (selectedSkillsFilter === "technical-skills" && selectedIndustryFilter === "industry-sector") {
+                projects && setFilteredProjects(projects);
             }
         }
     }, [selectedSkillsFilter, selectedIndustryFilter]);
 
     useEffect(() => {
-        setSelectedSkillsFilter(formatTag(filters?.skills[0]));
-        setSelectedIndustryFilter(formatTag(filters?.industries[0]));
-        setFilteredProjects(projects);
+        setSelectedSkillsFilter(
+            filters?.skills ? formatTag(filters?.skills[0]) : ''
+        );
+        setSelectedIndustryFilter(
+            filters?.industries ? formatTag(filters?.industries[0]) : ''
+        );
+        projects && setFilteredProjects(projects);
     }, [])
 
     return (
-        <SectionWrapper id={id}>
-
+        <SectionWrapper id={id} theme={"portfolio"}>
                 <div className="flex flex-col gap-md">
                     {title &&
-                        <Heading hTag={"3"}>{title}</Heading>
+                        <Heading hTag={"3"} fontStyle={"san-serif"} weight={"bold"}>{title}</Heading>
                     }
-                    <div className="flex flex-col md:flex-row gap-sm">
-                        <SelectFilter 
-                            filterOptions={filters?.skills}
-                            filterId={"skills-filter"}
-                            selectedFilter={selectedSkillsFilter}
-                            setSelectedFilter={setSelectedSkillsFilter}
-                        />    
-                        <SelectFilter 
-                            filterOptions={filters?.industries}
-                            filterId={"industry-filter"}
-                            selectedFilter={selectedIndustryFilter}
-                            setSelectedFilter={setSelectedIndustryFilter}
-                        />                                            
+                    <div className="grid grid-cols-12 gap-sm">
+                        {filters?.skills &&                
+                            <div className="col-span-12 md:col-span-6 lg:col-span-3">    
+                                    <SelectFilter 
+                                        filterOptions={filters?.skills}
+                                        filterId={"skills-filter"}
+                                        selectedFilter={selectedSkillsFilter}
+                                        setSelectedFilter={setSelectedSkillsFilter}                            
+                                    />                                
+                            </div>
+                        }
+                        {filters?.industries && 
+                            <div className="col-span-12 md:col-span-6 lg:col-span-3 hidden">
+                                <SelectFilter 
+                                    filterOptions={filters?.industries}
+                                    filterId={"industry-filter"}
+                                    selectedFilter={selectedIndustryFilter}
+                                    setSelectedFilter={setSelectedIndustryFilter}
+                                />                      
+                            </div>
+                        }     
                     </div>
-
-                    {Boolean(filteredProjects?.length > 0 ) ?
+                    {filteredProjects ?
                         <div className="flex flex-col md:grid md:grid-cols-12 gap-8">
                             {filteredProjects?.map((project, index) => { 
                                 let id = uuidv4();                                                                      
                                 let newIndex = index; 
-                                return(
+                                return(                                
+                                    project.status === "published" &&
+                                       
                                     <div key={id} className="w-full md:col-span-6 lg:col-span-4">
-                                            {project.status === "published" &&
                                                 <Card 
                                                     key={id}
                                                     index={newIndex}
@@ -154,13 +170,13 @@ export const Projects = ({
                                                     featured={project?.featured}
                                                     excerpt={project?.excerpt}
                                                     content={project?.content}
+                                                    agency={project?.agency}
                                                     gallery={project?.gallery}
                                                     buttonLink={project?.buttonLink}   
                                                     setActiveProject={setActiveProject}
                                                     setModalOpen={setModalOpen}
-                                                />
-                                            }
-                                    </div>                                       
+                                                />                                        
+                                    </div>        
                                 )}
                             )}
                         </div>

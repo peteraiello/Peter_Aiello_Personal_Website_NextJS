@@ -19,11 +19,11 @@ const DustedCard = {
     title: `Dusted`,
     industry: "Marketing",
     featured: true,
-    tags: ["React", "Next", "TypeScript", "Sanity CMS", "Tailwind CSS"],
+    tags: ["React", "Next.js", "TypeScript", "Sanity CMS", "Tailwind CSS"],
     excerpt: `Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec interdum leo non enim sollicitudin imperdiet.`,
     content: `Lorem ipsum dolor sit amet, consectetur adipiscing elit. In eget magna commodo, maximus quam ac, posuere neque. Fusce a vulputate risus. Quisque vel nisi magna. Praesent sodales ante eu massa maximus faucibus. Nunc rutrum interdum pellentesque. Suspendisse felis purus, pharetra sed tempus nec, tempor quis urna. Donec eget leo cursus.`,
     buttonLink: {
-        label: "LEARN MORE",
+        label: "Learn More",
         href: "https://www.dusted.com"
     }
 }
@@ -140,11 +140,12 @@ const WealthtimeCard = {
 
 export const exampleProjectData = {
     id: 'projects',
-    title: 'Portfolio',
+    title: 'Projects',
     layout: 'alternating',
     filters: {
-        skills: ["Skills", "React", "Next", "TypeScript", "Sanity CMS", "Tailwind CSS", "GraphQL", "WordPress", "PHP", "JavaScript", "Gatsby", "Multisite", "SASS"],
+        skills: ["Technical Skills", "JavaScript", "TypeScript", "React", "Next.js", "Sanity", "Storybook", "Tailwind CSS", "Figma"],
         industries: ["Industry / Sector", "Marketing", "Banking", "FinTech", "Investment"],
+        // type: ["Agency", "Personal"]
     },
     projects: [
         {...DustedCard}, 

@@ -3,7 +3,7 @@ import React from "react";
 export const MoonIcon = () => {
     return (
        
-    <svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 101.19 113.38" className="h-full">
+    <svg className="h-full w-full" id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 101.19 113.38">
         <g id="Layer_1-2" data-name="Layer 1">
             <g>
                 <path className={"fill-[#6c90ff]"} d="M58.69,64.71c-.66,1.14-1.36,2.24-2.08,3.32h43.38c4.93-23.49-5.4-48.49-27.32-61.14-6.14-3.54-12.66-5.81-19.27-6.89,14.62,17.84,17.5,43.56,5.29,64.71Z"/>

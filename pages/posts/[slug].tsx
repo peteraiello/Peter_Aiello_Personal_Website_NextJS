@@ -13,6 +13,7 @@ import { Header } from '../../modules/header'
 import navItems from '../../data/navItems.json';
 import { ThemeProvider } from '../../context/ThemeProvider'
 import { Button } from '../../components/button'
+import { SiteMetaData } from "../../content/meta-content";
 
 type Props = {
   post: ArticleProps
@@ -34,13 +35,16 @@ export default function Post({ post, preview }: Props) {
   const isPublished = `${!post?.draft}`
 
   useEffect(() => {
-    const d = new Date(post?.date);
+    const d = post?.date && new Date(post?.date);
     const formattedDate = d?.toLocaleDateString();
     formattedDate && setPostDate(formattedDate);
-    const d2 = new Date(post?.lastEdited);
+    const d2 = post?.lastEdited && new Date(post?.lastEdited);
     const formattedDate2 = d2?.toLocaleDateString();
     formattedDate2 && setUpDate(formattedDate2);
   }, [post]);
+
+
+  const params = new URLSearchParams({title: SiteMetaData?.title, subtitle: title});
 
 
   if ((!router.isFallback && !post?.slug) || isPublished === "false") {
@@ -55,8 +59,17 @@ export default function Post({ post, preview }: Props) {
             <ThemeProvider>
               <AppWrapper> 
                   <Head>
-                      <title>{title + '| Peter Aiello - Frontend developer'}</title>                    
+                      <title>{title + ` | ` + SiteMetaData?.title }</title>                    
                       <meta name="description" content={excerpt} />
+                      <meta 
+                          property="og:image"                
+                          content={
+                              process.env.NEXT_PUBLIC_ENVIRONMENT === "local" ? process.env.NEXT_PUBLIC_LOCAL_URL + `/api/og?${params}`
+                              : process.env.NEXT_PUBLIC_ENVIRONMENT === "staging" ? process.env.NEXT_PUBLIC_STAGING_URL + `/api/og?${params}`
+                              : process.env.NEXT_PUBLIC_ENVIRONMENT === "production" ? process.env.NEXT_PUBLIC_PRODUCTION + `/api/og?${params}`
+                              : `/api/og?${params}`
+                          }
+                      />
                   </Head>
                   <Header items={navItems?.items} />
                   <article>

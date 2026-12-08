@@ -1,18 +1,13 @@
 import {Header} from '../modules/header';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
-import React, {useEffect, useState, useContext} from "react";
-import {Articles} from '../modules/writing/articles';
+import React, {useEffect, useState} from "react";
 import navItems from '../data/navItems.json';
 import { Overview } from '../modules/overview/overview';
 import { buttonIconType } from '../components/button';
 import { exampleProfile } from '../content/overview-content';
 import { Projects } from '../modules/projects/projects';
 import { exampleProjectData } from '../modules/projects/project-data';
-import { Experience } from '../modules/experience/experience';
-import { ExperienceData } from '../content/experience-content';
-import { FooterData } from '../modules/footer/footer-data';
-import { Footer } from '../modules/footer/footer';
 import { getLatestExternalBlogPosts, getLatestPersonalBlogPosts } from './api/blog';
 import { getAllProjects } from './api/projects';
 import { ArticleProps } from '../modules/writing/article';
@@ -21,6 +16,13 @@ import { ThemeProvider} from '../context/ThemeProvider';
 import { ProjectModal } from '../modals/projectModal/projectModal';
 import { CardProps } from '../components/card/card';
 import { idProps } from '../types';
+import { Articles } from '../modules/writing/articles';
+import { Experience } from '../modules/experience/experience';
+import { ExperienceData } from '../content/experience-content';
+import { Footer } from '../modules/footer/footer';
+import { FooterData } from '../modules/footer/footer-data';
+import { Form } from "../modules/form/form";
+import { HomeMetaData } from '../content/meta-content';
 
 interface IndexProps {
     latestPersonalBlog: ArticleProps[]
@@ -35,11 +37,14 @@ export default function Home({
     allProjects
 }:IndexProps) {
 
+    const params = new URLSearchParams({title: HomeMetaData?.ogTitle, subtitle: HomeMetaData?.ogSubtitle});
+
     const router = useRouter();
 
     const [activeCard, setActiveCard] = useState({
         status: "published",
         title: "",
+        agency: "",
         featuredImage: {
             src: "",
             alt: ""
@@ -48,15 +53,6 @@ export default function Home({
         gallery: [],
         content: "",
     } as CardProps);
-
-    useEffect(() => {
-
-        let projectsArr = [];
-
-        Boolean(projectIds && projectIds?.length > 0) && projectIds.forEach((project) => {return (projectsArr?.push(project?.id))});
-    
-    }, []);
-
 
 
     useEffect(() => {
@@ -72,6 +68,7 @@ export default function Home({
                 setActiveCard({
                     title: selectedProject?.title,
                     tags: selectedProject?.tags,
+                    agency: selectedProject?.agency,
                     featuredImage: selectedProject?.featuredImage,
                     thumbnail: selectedProject?.thumbnail,
                     content: selectedProject?.content,
@@ -83,23 +80,30 @@ export default function Home({
     }, []);
 
     return (
-        <>
+        <>  
             <Head>
-                <title>{'Peter Aiello | Full stack developer in Canada'}</title>                
-            </Head>
-
-            <ThemeProvider>                
-                <AppWrapper>                
-                    
+                <title>{HomeMetaData?.title ? HomeMetaData?.title : "Peter Aiello | Full-stack developer"}</title>
+                <meta 
+                    property="og:image"                
+                    content={
+                        process.env.NEXT_PUBLIC_ENVIRONMENT === "local" ? process.env.NEXT_PUBLIC_LOCAL_URL + `/api/og?${params}`
+                        : process.env.NEXT_PUBLIC_ENVIRONMENT === "staging" ? process.env.NEXT_PUBLIC_STAGING_URL + `/api/og?${params}`
+                        : process.env.NEXT_PUBLIC_ENVIRONMENT === "production" ? process.env.NEXT_PUBLIC_PRODUCTION + `/api/og?${params}`
+                        : `/api/og?${params}`
+                    }
+                />
+            </Head>      
+            <ThemeProvider>        
+                <AppWrapper>                                
                     <Header items={navItems?.items} />
-
                     <Overview
                         id={exampleProfile.sectionId}
                         name={exampleProfile.name}
                         jobTitle={exampleProfile.jobTitle}
                         profileDesc={exampleProfile.profileDesc}
                         links={exampleProfile.links}
-                        profileImage={exampleProfile.profileImg}
+                        lightThemeImage={exampleProfile?.lightThemeImg}
+                        darkThemeImage={exampleProfile?.darkThemeImg}                        
                         resumeLink={
                             {
                                 label: exampleProfile.resumeLink.label,
@@ -108,7 +112,7 @@ export default function Home({
                             }
                         }
                         skillGroups={exampleProfile.skillGroups}
-                    />            
+                    />
 
                     <Projects                         
                         id={exampleProjectData?.id}
@@ -122,33 +126,40 @@ export default function Home({
                             }
                         }
                     />  
-
-                    <Articles
-                        id={'blog'}
-                        title={'Blog'}
-                        subtitle={"I enjoy writing articles on web development to improve my skills and knowledge. I use AI to help generate ideas research topics, and help me write, hopefully without losing my own voice."} 
-                        articles={latestPersonalBlog}     
-                        noPublishedPostsMsg={'Coming soon'}                       
-                    />    
-
-                    <Experience 
-                        id={ExperienceData.id}
-                        title={ExperienceData.title}
-                        experiences={ExperienceData.experience}
-                    />
-                    <Footer 
-                        footerText={FooterData}
-                    />                           
+                                           
                     <ProjectModal             
                         title={activeCard?.title}
+                        agency={activeCard?.agency}
                         tags={activeCard?.tags}     
                         projectIDs={projectIds}             
                         thumbnailImage={activeCard?.thumbnail}
                         featuredImage={activeCard?.featuredImage}
                         content={activeCard?.content}
                         buttonLink={activeCard?.buttonLink}
-                        gallery={activeCard?.gallery}                
-                    />                                 
+                        gallery={activeCard?.gallery}
+                    />
+
+                    <Experience 
+                        id={ExperienceData.id}
+                        title={ExperienceData.title}
+                        experiences={ExperienceData.experience}
+                    />
+                    
+                    
+                    <Articles
+                        id={'blog'}
+                        title={'Blog'}
+                        subtitle={"I enjoy writing about web development to improve my skills and knowledge. I use AI to help generate ideas, research topics, and help me write, without losing my own voice."} 
+                        articles={latestPersonalBlog}     
+                        noPublishedPostsMsg={'Coming soon'}                       
+                    />    
+
+                    <Form />
+
+                    <Footer 
+                        footerText={FooterData}
+                    />                           
+            
                 </AppWrapper>
             </ThemeProvider>         
         </>
@@ -168,6 +179,7 @@ export const getStaticProps = async () => {
         'featuredImage',
         'gallery',
         'title',
+        'agency',
         'industry',
         'featured',
         'tags',

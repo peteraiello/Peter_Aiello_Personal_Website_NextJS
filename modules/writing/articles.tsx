@@ -55,24 +55,24 @@ export const Articles = ({
     const publicPosts = articles?.filter((post) => {return post?.draft !== true });
 
     return (
-        <SectionWrapper id={id}>
+        <SectionWrapper id={id} theme={"blog"}>
             <div className="flex flex-col gap-md">
                 <div className="flex flex-col">
                     <div className="grid grid-cols-12 gap-sm">
                         {title &&
                             <div className="col-span-12">
-                                <Heading hTag={"3"}>{title}</Heading>
+                                <Heading fontStyle={"san-serif"} hTag={"3"} weight={"bold"}>{title}</Heading>
                             </div>
                         }
                         {subtitle &&
-                            <div className="col-span-12 lg:col-span-10">
+                            <div className="col-span-12 md:col-span-10 lg:col-span-6">
                                 <TextContent>{subtitle}</TextContent>
                             </div>
                         }
                     </div>
                 </div>
                 <div className="flex flex-col gap-lg">
-                    {Boolean(publicPosts?.length > 0 && Boolean(publicPosts?.length > 0)) ?
+                    {publicPosts ?
                         publicPosts.map((blog, index) => {
                             let id = uuidv4();
                             return(

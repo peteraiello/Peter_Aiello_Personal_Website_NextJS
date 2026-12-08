@@ -9,12 +9,16 @@
             "href": "/#projects"
         },
         {
-            "label": "Blog",
-            "href": "/#blog"
-        },       
-        {
             "label": "Experience",
             "href": "/#experience"
+        },
+        {
+            "label": "Blog",
+            "href": "/#blog"
+        },           
+        {
+            "label": "Contact",
+            "href": "/#form"
         }
     ]
 }
