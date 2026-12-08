@@ -13,6 +13,7 @@ import { Header } from '../../modules/header'
 import navItems from '../../data/navItems.json';
 import { ThemeProvider } from '../../context/ThemeProvider'
 import { Button } from '../../components/button'
+import { SiteMetaData } from "../../content/meta-content";
 
 type Props = {
   post: ArticleProps
@@ -43,6 +44,9 @@ export default function Post({ post, preview }: Props) {
   }, [post]);
 
 
+  const params = new URLSearchParams({title: SiteMetaData?.title, subtitle: title});
+
+
   if ((!router.isFallback && !post?.slug) || isPublished === "false") {
     return <ErrorPage statusCode={404} />
   } 
@@ -55,8 +59,16 @@ export default function Post({ post, preview }: Props) {
             <ThemeProvider>
               <AppWrapper> 
                   <Head>
-                      <title>{title + '| Peter Aiello - Frontend developer'}</title>                    
+                      <title>{title + ` | ` + SiteMetaData?.title }</title>                    
                       <meta name="description" content={excerpt} />
+                      <meta 
+                          property="og:image"                
+                          content={
+                              process.env.NEXT_PUBLIC_ENVIRONMENT === "local" ? process.env.NEXT_PUBLIC_LOCAL_URL + `/api/og?${params}`
+                              : process.env.NEXT_PUBLIC_ENVIRONMENT === "staging" ? process.env.NEXT_PUBLIC_STAGING_URL + `/api/og?${params}`
+                              : process.env.NEXT_PUBLIC_PRODUCTION + `/api/og?${params}`
+                          }
+                      />
                   </Head>
                   <Header items={navItems?.items} />
                   <article>
