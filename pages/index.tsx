@@ -88,7 +88,7 @@ export default function Home({
                     content={
                         process.env.NEXT_PUBLIC_ENVIRONMENT === "local" ? process.env.NEXT_PUBLIC_LOCAL_URL + `/api/og?${params}`
                         : process.env.NEXT_PUBLIC_ENVIRONMENT === "staging" ? process.env.NEXT_PUBLIC_STAGING_URL + `/api/og?${params}`
-                        : process.env.NEXT_PUBLIC_ENVIRONMENT === "production" ? process.env.NEXT_PUBLIC_PRODUCTION + `/api/og?${params}`
+                        : process.env.NEXT_PUBLIC_ENVIRONMENT === "production" ? process.env.NEXT_PUBLIC_PRODUCTION_URL + `/api/og?${params}`
                         : `/api/og?${params}`
                     }
                 />
@@ -149,7 +149,7 @@ export default function Home({
                     <Articles
                         id={'blog'}
                         title={'Blog'}
-                        subtitle={"I enjoy writing about web development to improve my skills and knowledge. I use AI to help generate ideas, research topics, and help me write, hopefully without losing my own voice."} 
+                        subtitle={"I enjoy writing about web development to improve my skills and knowledge. I use AI to help generate ideas, research topics, and help me write, without losing my own voice."} 
                         articles={latestPersonalBlog}     
                         noPublishedPostsMsg={'Coming soon'}                       
                     />    
