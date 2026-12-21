@@ -79,7 +79,7 @@ export const ProfileImage = ({
                 </g>
             </g>
             </svg>
-            <div className="absolute w-full h-full scale-75">
+            <div className="absolute w-[75%] h-[75%]">
                     {(darkThemeActive && darkThemeImage?.src) ?
                         <CustomImage src={darkThemeImage?.src} alt={darkThemeImage?.alt} fit={'contain'} />
                     :
