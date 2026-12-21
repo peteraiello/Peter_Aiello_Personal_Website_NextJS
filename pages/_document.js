@@ -12,9 +12,6 @@ export default function Document() {
                 <link rel="shortcut icon" href="/favicon.ico" />
                 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
                 <link rel="manifest" href="/site.webmanifest" />
-                <link rel="preconnect" href="https://use.typekit.net" />
-                <link rel="preconnect" href="https://p.typekit.net" />
-                <link rel="stylesheet" href="https://use.typekit.net/eei4lut.css" />
             </Head>
                 <body>
                         <Main />

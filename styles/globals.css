@@ -1,14 +1,8 @@
 /* styles/globals.css */
-/* Fonts */ 
 
-/* @import url("https://fonts.googleapis.com/css2?family=Roboto&display=swap"); */
-
-/* Transducer extended regular */
+/* Import Adobe fonts */
 @import url("https://use.typekit.net/eei4lut.css");
-/* Transducer extended bold */
-/* @import url("https://use.typekit.net/eei4lut.css"); */
-/* Carbon regular */
-/* @import url("https://use.typekit.net/eei4lut.css"); */
+
 
 @import 'tailwindcss/tailwind.css';
 
