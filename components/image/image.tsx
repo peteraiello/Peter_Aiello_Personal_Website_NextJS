@@ -9,6 +9,8 @@ type imageSizeType =  'project' | 'square' | 'profile' | 'portrait' | 'gradient'
 type fitType = 'cover' | 'contain';
 
 type roundedType = 'full' | 'md';
+
+type loadingType = 'lazy' | 'eager';
  
 export interface customImageProps {
     /**
@@ -42,11 +44,15 @@ export interface customImageProps {
     /**
      * Object fit
      */
-    fit?: fitType
+    fit?: fitType,
     /**
      * Is Gradient?
      */
-    isGradient?: boolean
+    isGradient?: boolean,
+    /**
+     * Loading
+     */
+    loading?: loadingType
 }
 
 export const CustomImage = ({
@@ -58,7 +64,8 @@ export const CustomImage = ({
     dropShadow,
     caption,
     border,
-    isGradient
+    isGradient,
+    loading
 }:customImageProps) => {
 
     const getBorder = (border: boolean) => {
@@ -145,7 +152,7 @@ export const CustomImage = ({
 
                             )
                         }    
-                        loading={"lazy"}
+                        loading={loading ? loading : "lazy"}
                         sizes={getImageSize(size as imageSizeType)}
                     />
                     {caption &&
