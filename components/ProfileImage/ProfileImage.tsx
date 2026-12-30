@@ -81,9 +81,9 @@ export const ProfileImage = ({
             </svg>
             <div className="absolute w-full h-full scale-75">
                     {(darkThemeActive && darkThemeImage?.src) ?
-                        <CustomImage src={darkThemeImage?.src} alt={darkThemeImage?.alt} fit={'contain'} />
+                        <CustomImage src={darkThemeImage?.src} alt={darkThemeImage?.alt} fit={'contain'} loading={"eager"} />
                     :
-                        <CustomImage src={lightThemeImage?.src} alt={lightThemeImage?.alt} fit={'contain'} />
+                        <CustomImage src={lightThemeImage?.src} alt={lightThemeImage?.alt} fit={'contain'} loading={"eager"} />
                     }   
             </div>
         </div>        
