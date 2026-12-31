@@ -15,7 +15,7 @@ import PortfolioGradient from "../../public/images/gradients/portfolio-gradient.
 import Image from "next/image";
 import { Asterisk } from "../icons/asterisk";
 import cx from "classnames";
-import { AnimatedElement } from "../AnimatedElement/animated-element";
+
 
 interface SectionWrapperProps {
     /**
@@ -79,11 +79,11 @@ export const SectionWrapper = ({
                         <div className="w-[60%] absolute right-0 z-[2]">
                             <TrackStraight />
                         </div>
-                        <div className="flex justify-center items-center w-[40%] absolute left-0">
+                        <div className="flex justify-center items-center w-[40%] absolute left-0">                    
                             <div className="w-[100px] md:w-[125px] z-[1]">
                                 <ForwardSlash />
                             </div>
-                            <Image width={750} height={750} className="absolute" quality={100} alt={"Gradient portfolio section"} src={!darkThemeActive ? PortfolioGradient?.src : PortfolioGradientDrk?.src} />
+                            <div className={cx(`radial-gradient `, darkThemeActive ? "radial-gradient-dark" : "radial-gradient-light")}></div>
                         </div>
                     </div>
             : theme === "blog" ?
@@ -110,7 +110,7 @@ export const SectionWrapper = ({
                     </div>
                     <div className="w-[40%]">    
                         <div className="relative flex items-center justify-center">
-                            <Image className="absolute scale-150 md:scale-100 z-[-10]" width={750} height={750} quality={100} alt={"Gradient portfolio section"} src={!darkThemeActive ? PortfolioGradient?.src : PortfolioGradientDrk?.src} />
+                            <div className={cx(`radial-gradient `, darkThemeActive ? "radial-gradient-dark" : "radial-gradient-light")}></div>
                             <div className="asterisk-graphic">
                                 <div className="w-[100px] md:w-[145px]">
                                     <Asterisk />
