@@ -137,6 +137,19 @@
         }
     }
 
+    .radial-gradient {
+        @apply absolute w-[100px] h-[100px] scale-[400%] md:scale-[800%];
+        background-image: radial-gradient(rgba(255, 91, 86, 50%) 0%, rgba(255,255,255, 0) 50%);
+    }
+
+    .radial-gradient-light {
+        background-image: radial-gradient(rgba(255, 91, 86, 50%) 0%, rgba(255,255,255, 0) 50%);
+    }
+
+    .radial-gradient-dark {
+        background-image: radial-gradient(rgba(108, 144, 255, 50%) 0%, rgba(255,255,255, 0) 50%);
+    }
+
     .p-initial {
         animation: slideUp 4s infinite linear;
         transform-origin: center;
